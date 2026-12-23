@@ -15,7 +15,7 @@ projects.forEach(([name,type,description],index)=>{
  const cover=`<div class="cover ${name}"><strong>${name}${index===1?'®':''}</strong></div>`
  card.innerHTML=cover+`<div class="caption">${name}<small>${type}</small></div><b><em class="arrow"></em></b>`
  card.onclick=()=>openDetail(cover+`<h2 id="title">${name}</h2><small>${type}</small><p>${description}</p>`+
- (index===0?'<a class="primary" href="https://apps.shopify.com/search?q=Buttonory" target="_blank" rel="noopener">Find on Shopify <em class="arrow"></em></a>':''))
+ (index===0?'<a class="primary" href="https://apps.shopify.com/buttonory" target="_blank" rel="noopener">View on Shopify <em class="arrow"></em></a>':''))
  grid.append(card)
 })
 document.querySelectorAll('[data-resume]').forEach(button=>button.onclick=()=>{
