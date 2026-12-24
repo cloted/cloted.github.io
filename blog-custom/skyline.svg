@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#faf4e7"/><stop offset="1" stop-color="#e7b580"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#faf4e7"/><stop offset=".55" stop-color="#faf4e7" stop-opacity="0"/></linearGradient>
+<pattern id="arches" width="38" height="63" patternUnits="userSpaceOnUse"><path d="M5 62V22Q4 14 19 6Q34 14 33 22V62" fill="#341f17" opacity=".48"/><path d="M1 62V3H37V62" fill="none" stroke="#f6ca94" opacity=".28"/></pattern>
+<g id="tower">
+<path d="M-18 4H18L13-154H-13Z M-18-154H18L23-161H-23Z M-16-188H16L21-193H-21Z M-13-193Q-22-207 0-220Q22-207 13-193"/>
+<path d="M0-218v-16M-13-188v27m9-27v27m8-27v27m9-27v27" stroke="currentColor" stroke-width="4"/>
+<path d="M-16-98h32m-33 58h34" stroke="currentColor" stroke-width="6"/>
+</g>
+<g id="tomb">
+<path d="M-168 0v-92H168V0ZM-88-92v-49H88v49M-82-141C-136-239-23-243 0-284C23-243 136-239 82-141Z"/>
+<path d="M0-278v-39m-97 178H97m-271 45h348" stroke="currentColor" stroke-width="6"/>
+<path d="M0-283Q-85-215-55-145M0-283Q-36-215-23-145M0-283Q-109-215-74-145M-87-128H87" fill="none" stroke="#ffdc99" opacity=".36" stroke-width="2"/>
+<path d="M-168 0v-90H168V0" fill="url(#arches)"/>
+<path d="M-58 0V-120H58V0" stroke="currentColor" stroke-width="9"/>
+<path d="M-45 0V-58Q-45-82 0-104Q45-82 45-58V0" fill="#321c16" opacity=".72"/>
+<use href="#tower" transform="translate(132 -92) scale(.49)"/><use href="#tower" transform="translate(-132 -92) scale(.49)"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0H900V440H0Z"/>
+<circle cx="478" cy="202" r="118" fill="#d9673c"/>
+<path fill="#d39a68" d="M0 299Q120 251 229 271T461 246T674 262T900 216V440H0Z"/>
+<g color="#b46c47" fill="currentColor"><use href="#tomb" transform="translate(326 350) scale(.43)"/><use href="#tower" transform="translate(392 340) scale(.78)"/></g>
+<path fill="#a65b3c" d="M0 344L192 316L361 327L590 303L900 300V440H0Z"/>
+<g color="#703d2e" fill="currentColor"><use href="#tomb" transform="translate(654 385) scale(1.03)"/><use href="#tower" transform="translate(470 385) scale(1.1)"/><use href="#tower" transform="translate(838 385) scale(1.1)"/></g>
+<path fill="#482f25" d="M0 392L346 365H900V440H0Z"/>
+<path fill="url(#arches)" d="M0 378H900V440H0Z"/>
+<g stroke="#5f3926" fill="none" stroke-width="2"><path id="bird" d="M0 0q8-2 13 4 4-8 13-8" transform="translate(369 102)"/><use href="#bird" x="-38" y="-14"/><use href="#bird" x="-11" y="-35"/></g>
+<path fill="url(#fade)" d="M0 0H900V440H0Z"/>
+</svg>

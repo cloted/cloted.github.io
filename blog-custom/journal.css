@@ -20,7 +20,7 @@ h1{font-size:clamp(64px,7vw,98px);line-height:.94;margin:24px 0 18px}
 p{color:#605d55;line-height:1.6;margin:12px 0 22px}
 .hero p{max-width:370px;width:46%;font-size:18px}
 .hero a{width:fit-content;font-size:15px;font-weight:600;border-bottom:1px solid;padding-bottom:5px}
-.columns{display:grid;grid-template-columns:1fr 34%;gap:6%;margin:56px 0 80px;align-items:start}
+.columns{display:grid;grid-template-columns:1fr minmax(360px,36%);gap:6%;margin:56px 0 80px;align-items:start}
 h2{font-size:clamp(34px,3vw,45px)}
 #journal{scroll-margin-top:20px}
 .post{display:grid;grid-template-columns:31% 1fr;width:100%;align-items:center;text-align:left;gap:5%;padding:26px 0;border-bottom:1px solid var(--line)}
@@ -54,7 +54,7 @@ article img{width:100%;max-height:215px;object-fit:cover;border-radius:12px}
 article p{font:19px/1.55 Georgia,serif;color:#38352e}
 @media(max-width:850px){
 .columns{grid-template-columns:1fr;gap:36px;margin:36px 0}
-aside{grid-row:1}
+aside{grid-row:auto}
 .hero{background-size:cover;background-position:35% center}
 .hero p{width:56%}
 }
@@ -80,4 +80,65 @@ html{scroll-behavior:smooth}
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
 .hero>*,.columns,dialog[open]{animation:arrive .45s ease backwards}
 .hero p,.columns{animation-delay:.1s}
+}
+.hero{background:#faf4e7 url(skyline.svg) right bottom/auto 100% no-repeat;overflow:hidden;isolation:isolate;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#faf4e7 8%,transparent 64%);z-index:-1}
+.brand{font-size:40px;letter-spacing:-2px}
+aside{background:#fffefa;box-shadow:0 12px 36px #5e44200a;padding:clamp(20px,2vw,30px)}
+aside p{font-size:15px}
+.choices{grid-template-columns:repeat(4,1fr);gap:5px;padding:4px;border-radius:12px;background:#f4efe7}
+.choices button,.dates button,.times button{font-size:14px}
+.choices button{background:none;border:0;padding:11px 0;border-radius:9px}
+.choices [aria-pressed=true]{box-shadow:0 2px 6px #57341c20;background:white;font-weight:650}
+.month{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.month button{font:24px/1 Georgia;border:1px solid var(--line);width:35px;height:35px;border-radius:50%;padding-bottom:4px}
+.month strong{font-weight:570}
+.week,.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.week{font-size:12px;color:#766e66;margin-bottom:10px}
+.dates button{width:100%;max-width:44px;aspect-ratio:1;justify-self:center;border-radius:50%;padding:0;background:transparent;border:0}
+.month button:disabled,.dates button:disabled{color:#c2bcb4;cursor:default}
+.dates button:enabled:hover,.month button:enabled:hover{background:#f7e8dc}
+.dates button[aria-pressed=true]:enabled{background:var(--rust);color:white}
+#when{font-weight:500;font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+.times{gap:7px}
+.times button{padding:10px 0;border-radius:9px}
+input{font-size:16px}
+#content:has(.choices){padding:24px}
+#content:has(.choices) #heading{font-size:29px;margin-bottom:6px}
+article .byline{font:14px Geist;color:var(--rust)}
+@media(max-width:1000px){
+.hero{background-size:84% auto}
+.hero:before{background:linear-gradient(90deg,#faf4e7 25%,transparent 69%)}
+}
+@media(max-width:850px){
+aside{width:min(100%,480px);justify-self:center}
+header{position:sticky;top:0;z-index:2;background:#fcfaf5}
+#journal{scroll-margin-top:96px}
+}
+@media(max-width:650px){
+body{width:91%}
+.brand{font-size:34px}
+nav{gap:16px}
+.hero{text-align:center;padding:30px 12px clamp(158px,49vw,312px);background-size:130% auto;background-position:right bottom;border-radius:17px}
+.hero:before{background:linear-gradient(#faf4e7 0%,#faf4e7 40%,transparent 75%)}
+.hero p{font-size:15px;line-height:1.48;width:94%;max-width:315px;margin:14px auto 0}
+.hero a{display:none}
+h1{font-size:clamp(42px,12.7vw,66px);margin:18px 0 0;line-height:.98}
+h1 br{display:none}
+h1 em:before{content:' '}
+h1 em{display:block}
+.columns{margin:30px 0 42px}
+h2{font-size:31px}
+.post{grid-template-columns:29% 1fr;gap:16px;padding:20px 0}
+.post img{border-radius:10px;aspect-ratio:1;height:auto}
+.post h3{margin:6px 0;font-size:clamp(20px,5.5vw,25px);letter-spacing:-.028em}
+small,.eyebrow{font-size:10px}
+time{font-size:12px}
+dialog{max-height:96dvh;width:100%;margin:auto 0 0;max-width:none;border-radius:22px 22px 0 0}
+#content,#content:has(.choices){padding:24px 5% max(24px,env(safe-area-inset-bottom))}
+#heading{font-size:29px}
+}
+@media(max-width:370px){
+aside{padding:16px}
+.choices button,.times button{font-size:12px}
 }
