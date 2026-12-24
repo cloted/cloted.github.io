@@ -8,7 +8,7 @@
 <body id="home">
 <header>
 <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 36 36" fill="currentColor"><path d="M11 3H35L28 12H4ZM7 14H32L25 22H0ZM7 24H32L25 33H0Z"/></svg>Sorav</a>
-<nav><a href="#home" class="active">Home</a><a href="#work">Work</a><a href="#about">About</a><button data-resume>Résumé</button></nav>
+<nav><a href="#home" class="active">Home</a><a href="#work">Work</a><a href="#about">About</a></nav>
 <a class="talk" href="#contact">Let's talk <span><em class="arrow"></em></span></a>
 </header>
 <main>
@@ -17,19 +17,42 @@
 <div class="status"><i></i>Available for custom projects</div>
 <h1>Sorav<span>.</span></h1>
 <h2>Vibe Coder <span class="slash">/</span> <small><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Delhi, India</small></h2>
-<p>I build Shopify apps and custom websites.<br>Creator of <a href="https://apps.shopify.com/buttonory" target="_blank" rel="noopener">Buttonory</a> on the Shopify App Store.</p>
-<div class="actions"><a class="primary" href="#work">View work <span>↓</span></a><button data-resume><svg width="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6"/></svg>Résumé</button></div>
+<p>I build Shopify apps and custom websites. I took <a href="#work">Buttonory</a> from an idea to the Shopify App Store.</p>
+<div class="actions"><a class="primary" href="#work">Explore work <span>↓</span></a><button data-resume><svg width="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6"/></svg>Résumé</button></div>
 </div>
 <div class="art"><canvas tabindex="0" aria-label="3D knot. Drag or use arrow keys to rotate."></canvas><div class="hint"><svg viewBox="0 0 34 20" width="30" fill="none" stroke="currentColor"><path d="M12 15C-5 13 1 4 17 4s21 10 4 11m4-4-4 4 5 3"/></svg>Drag to rotate</div></div>
 </section>
-<section id="work">
-<div class="line"><h2>Selected work <sup>04</sup></h2><div class="switch"><button aria-label="Grid view" aria-pressed="true">⊞</button><button aria-label="List view" aria-pressed="false">☰</button></div></div>
-<div class="grid"></div>
+<section id="work" aria-labelledby="work-heading">
+  <h2 id="work-heading">Featured work</h2>
+  <div class="feature">
+    <div class="showcase"><img src="buttonory.svg" alt="Buttonory logo" width="200" height="200"></div>
+    <div class="story">
+      <div class="status"><i></i>Live on the Shopify App Store</div>
+      <h3>Buttonory</h3>
+      <p>I built a visual editor that lets Shopify merchants customize buy buttons and preview changes without touching code. They can also add trust badges, countdown timers and free shipping bars.</p>
+      <a class="store" href="https://apps.shopify.com/buttonory" target="_blank" rel="noopener">View on Shopify <em class="arrow"></em></a>
+    </div>
+  </div>
+  <div class="soon">More projects coming soon</div>
 </section>
-<section id="about"><h2>About me</h2><div class="bio"><p>I'm Sorav, a vibe coder based in Delhi, India. I studied history and found my way into development by building things. I built Buttonory and published it on the Shopify App Store.</p><dl><dt>Experience</dt><dd>Creator of <a href="https://apps.shopify.com/buttonory" target="_blank" rel="noopener">Buttonory</a> · Shopify App Store</dd><dt>Focus</dt><dd>Shopify apps & custom web development</dd><dt>Education</dt><dd>BA in History</dd></dl><button data-resume>View résumé <em class="arrow"></em></button></div></section>
+<section id="about">
+  <h2>About me</h2>
+  <div class="bio">
+    <p>I went from a BA in History to publishing a Shopify app. For Buttonory, I built the editor merchants use and the storefront their customers see.</p>
+    <p>Need a custom storefront or a feature your theme doesn’t offer? I’m available for new projects.</p>
+    <button data-resume>View résumé <em class="arrow"></em></button>
+  </div>
+</section>
 <footer id="contact"><h2>Let's work together.</h2><a href="mailto:hello@sorav.tech">hello@sorav.tech <em class="arrow"></em></a><div class="line">© Sorav · Delhi, India<a href="#home">Back to top ↑</a></div></footer>
 </main>
-<dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><article></article></dialog>
+<dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><article>
+  <h2 id="title">Sorav</h2>
+  <p>Vibe Coder · Delhi, India<br><a href="mailto:hello@sorav.tech">hello@sorav.tech</a> · sorav.tech</p>
+  <h3>Creator of <a href="https://apps.shopify.com/buttonory">Buttonory</a></h3>
+  <p>Built and published a no-code storefront editor on the Shopify App Store. Developed live button previews, sticky carts, trust badges, countdown timers and free shipping bars.</p>
+  <dl><dt>Focus</dt><dd>Shopify apps and custom websites</dd><dt>Education</dt><dd>BA in History</dd></dl>
+  <button class="primary">Print / Save PDF ↓</button>
+</article></dialog>
 <script type="module" src="sculpture.js"></script>
 <script src="site.js"></script>
 </body></html>

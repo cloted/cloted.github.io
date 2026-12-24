@@ -28,7 +28,10 @@ const mesh=new T.Mesh(new T.TubeGeometry(new Knot(),420,.91,96,true),new T.Shade
  c+=vec3(.79,.55,1.)*pow(max(0.,-r.x),7.);
  c*=.62+.38*smoothstep(-.15,.11,a);
  c+=vec3(.6,.75,1.)*f;
- c+=.026*sin(U.x*1319.469);
+ float light=dot(c,vec3(.25,.45,.30));
+ c=mix(vec3(.028,.024,.018),vec3(.96,.68,.24),smoothstep(.02,.71,light));
+ c=mix(c,vec3(1.,.978,.91),smoothstep(.54,1.04,light));
+ c+=.015*sin(U.x*1319.469);
  gl_FragColor=vec4(c,1.);
  }`
 }))
