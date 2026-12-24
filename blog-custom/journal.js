@@ -49,14 +49,23 @@ dialog.onclose = () => {
   guest.name = guest.email = ''
   content.replaceChildren()
 }
-const call = '<button class="cta wide" data-book>Book a call with xyz →</button>'
+const call = '<button class="cta wide" data-book>Schedule a meeting →</button>'
 $('#about').onclick = () => show('About xyz', 'Hi, I’m xyz.',
   '<p>I write about how historians use inscriptions, maps and everyday objects to reconstruct the past.</p><p>Book a research conversation to discuss a primary source, your reading list or a project you’re starting.</p>' + call)
+const images = [
+  ['pillar', 'Iron pillar at Delhi, historical engraving', 61178],
+  ['map', 'Map of India from a history of architecture', 61178],
+  ['coins', 'Indo-Greek coins, plate II of The Coins of India', 75542],
+  ['periplus', 'Title page of McCrindle’s translation of the Periplus', 55054],
+  ['family', 'A grandfather with his sons and grandchildren', 27886],
+  ['ashoka', 'Inscription from the Mathia pillar', 52177]
+]
 posts.forEach(([topic,title,date,...paragraphs],i) => {
+  const [file, caption, book] = images[i]
   const button = document.createElement('button')
   button.className = 'post'
-  button.innerHTML = `<img src="essay-${i+1}.svg" alt=""><div><small>${topic}</small><h3>${title}</h3><time>${date}</time></div>`
-  button.onclick = () => show(topic,title,`<article><p class="byline">xyz · ${date}</p><img src="essay-${i+1}.svg" alt="">${paragraphs.map(text=>'<p>'+text+'</p>').join('')}</article>` + call)
+  button.innerHTML = `<img src="${file}.jpg" alt=""><div><small>${topic}</small><h3>${title}</h3><time>${date}</time></div>`
+  button.onclick = () => show(topic,title,`<article><p class="byline">xyz · ${date}</p><img src="${file}.jpg" alt="${caption}"><a class="credit" href="https://www.gutenberg.org/ebooks/${book}" target="_blank" rel="noopener">${caption} · Source</a>${paragraphs.map(text=>'<p>'+text+'</p>').join('')}</article>` + call)
   $('#posts').append(button)
 })
 
@@ -82,7 +91,7 @@ function clock(h, minutes=0) {
 }
 function summary() {
   return `<p>${fullDate(day)}<br>${clock(time)} – ${clock(time,duration)} IST</p>
-    <div class="pair">${duration} min video call with xyz <strong>₹${rates[duration].toLocaleString("en-IN")}</strong></div>`
+    <div class="pair">${duration} min meeting with xyz <strong>₹${rates[duration].toLocaleString("en-IN")}</strong></div>`
 }
 function checkout() {
   show('Demo checkout','Review your session',summary()+`
@@ -122,6 +131,7 @@ time = null
 const monthStart = (d, offset=0) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth()+offset, 1))
 month = monthStart(first)
 const calendar = document.createElement('div')
+const field = selector => calendar.querySelector(selector)
 calendar.innerHTML = `
   <h4>Duration</h4><div class="choices"></div>
   <div class="month"><button aria-label="Previous month">‹</button><strong aria-live="polite"></strong><button aria-label="Next month">›</button></div>
@@ -129,20 +139,15 @@ calendar.innerHTML = `
   <div class="dates"></div>
   <h4 id="when"></h4><div class="times"></div>
   <button id="next" class="cta wide" disabled>Review session →</button>`
-function mount() {
-  $('#inline').append(calendar)
-}
-mount()
-dialog.addEventListener('close',mount)
 function start() {
-  show('Research call · xyz','Book a session','')
+  show('Research · xyz','Schedule a meeting','')
   content.append(calendar)
 }
 function renderMonth() {
-  $('.month strong').textContent = format(month,{month:'long',year:'numeric'})
-  $('.month button').disabled = +month === +monthStart(first)
-  $('.month button:last-child').disabled = +month === +monthStart(first,11)
-  const grid = $('.dates')
+  field('.month strong').textContent = format(month,{month:'long',year:'numeric'})
+  field('.month button').disabled = +month === +monthStart(first)
+  field('.month button:last-child').disabled = +month === +monthStart(first,11)
+  const grid = field('.dates')
   grid.replaceChildren()
   for(let d=new Date(month);d.getUTCMonth()===month.getUTCMonth();d.setUTCDate(d.getUTCDate()+1)){
     const date = new Date(d)
@@ -163,7 +168,7 @@ function renderMonth() {
   }
   slots()
 }
-document.querySelectorAll('.month button').forEach((button,i)=>button.onclick=()=>{
+calendar.querySelectorAll('.month button').forEach((button,i)=>button.onclick=()=>{
   month = monthStart(month,i?1:-1)
   day = new Date(month)
   while(!available(day)) day.setUTCDate(day.getUTCDate()+1)
@@ -171,16 +176,16 @@ document.querySelectorAll('.month button').forEach((button,i)=>button.onclick=()
   renderMonth()
 })
 function slots() {
-  $('#when').textContent = fullDate(day)+' · IST (UTC+5:30)'
+  field('#when').textContent = fullDate(day)+' · IST (UTC+5:30)'
   const hours = day.getUTCDate()%2 ? [10,11,14,15,17,18] : [9,10,11,14,16,17]
-  options($('.times'),hours,time,h=>clock(h),h=>{time=h;updateTotal()})
+  options(field('.times'),hours,time,h=>clock(h),h=>{time=h;updateTotal()})
   updateTotal()
 }
 function updateTotal(){
-  $('#next').disabled = time === null
-  $('#next').textContent = time === null ? 'Select a time' : 'Review session · ₹'+rates[duration].toLocaleString('en-IN')+' →'
+  field('#next').disabled = time === null
+  field('#next').textContent = time === null ? 'Select a time' : 'Review session · ₹'+rates[duration].toLocaleString('en-IN')+' →'
 }
-options($('.choices'),Object.keys(rates).map(Number),duration,m=>m+' min',m=>{duration=m;updateTotal()})
-$('#next').onclick = checkout
-document.querySelector('nav [data-book]').onclick = start
+options(field('.choices'),Object.keys(rates).map(Number),duration,m=>m+' min',m=>{duration=m;updateTotal()})
+field('#next').onclick = checkout
+document.querySelectorAll('[data-book]').forEach(button => button.onclick = start)
 renderMonth()
